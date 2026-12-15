@@ -2,8 +2,9 @@
   "name": "agenda_contatos",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "main.js",
   "scripts": {
+    "start": "electron .",
     "test": "node --test"
   },
   "keywords": [],
