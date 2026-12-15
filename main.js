@@ -2,13 +2,14 @@ const { app, BrowserWindow, Menu, ipcMain } = require('electron');
 const path = require('path');
 const repositorio = require('./repositorio');
 const { validarContato } = require('./service');
+const { type } = require('os');
 
 let janela;
 
 function criarJanela() {
   janela = new BrowserWindow({
     width: 600,
-    height: 700,
+    height: 600,
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true,
@@ -29,7 +30,25 @@ function criarMenu() {
           click: () => janela.webContents.send('novo-contato'),
         },
         { type: 'separator' },
-        { role: 'quit', label: 'Sair' },
+        { role: 'quit',
+          label: 'Sair',
+          accelerator: 'CmdOrCtrl+Q' },
+      ],
+    },
+    {
+      label: 'Exibir',
+      submenu: [
+        {
+          role: 'toggleDevTools',
+          label: 'DevTools',
+          accelerator: 'CmdOrCtrl+Shift+I',
+        },
+        {type: 'separator'},
+        {
+          role: 'reload',
+          label: 'Reload',
+          accelerator: 'CmdOrCtrl+R',
+        },
       ],
     },
   ];
