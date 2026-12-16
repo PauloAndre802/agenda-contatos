@@ -1,7 +1,8 @@
 # Agenda de Contatos
 
 Aplicativo desktop feito com Electron para cadastrar e listar contatos.
-Como forma de praticar e replicar os assuntos desenvolvidos em sala.
+Como forma de praticar e replicar os assuntos desenvolvidos em sala do curso 
+Análise e Desenvolvimento de Sistemas.
 
 ## Funcionalidades
 
