@@ -1,12 +1,10 @@
-# 📇 Agenda de Contatos
+#  Agenda de Contatos
 
 Aplicativo desktop feito com **Electron** para cadastrar e consultar contatos, com validação de dados e persistência em arquivo JSON.
 
 Atividade de reposição da disciplina de **Programação Desktop**, IFMA Campus Grajaú (Tecnologia em Análise e Desenvolvimento de Sistemas).
 
-![Tela da Agenda de Contatos](docs/tela.png)
-
-## ✨ Funcionalidades
+##  Funcionalidades
 
 - Formulário de cadastro (nome e telefone) com a lista de contatos na mesma tela
 - Validação de regras de negócio:
@@ -25,7 +23,7 @@ Atividade de reposição da disciplina de **Programação Desktop**, IFMA Campus
 
 > No macOS, use `Cmd` no lugar de `Ctrl`.
 
-## 🚀 Como rodar
+##  Como rodar
 
 Pré-requisito: [Node.js](https://nodejs.org/) instalado.
 
@@ -36,7 +34,7 @@ npm install
 npm start
 ```
 
-## 🧪 Testes
+## Testes
 
 Os testes das regras do service usam o runner nativo `node:test`:
 
@@ -44,7 +42,7 @@ Os testes das regras do service usam o runner nativo `node:test`:
 npm test
 ```
 
-## 🗂️ Estrutura do projeto
+##  Estrutura do projeto
 
 ```
 agenda-contatos/
@@ -65,7 +63,7 @@ agenda-contatos/
     └── service.test.js
 ```
 
-## 🔄 Caminho de um cadastro
+##  Caminho de um cadastro
 
 ```
 Tela (renderer.js)
@@ -88,17 +86,17 @@ contatos.json (pasta userData)
 
 A resposta (`{ ok: true }` ou `{ ok: false, mensagem }`) volta pelo mesmo caminho até a tela.
 
-## 💾 Onde os dados ficam
+##  Onde os dados ficam
 
 Em `contatos.json`, dentro da pasta `userData` do Electron (`app.getPath('userData')`). No Windows, fica em algo como `%APPDATA%\agenda_contatos`.
 
-## 🛠️ Tecnologias
+##  Tecnologias
 
 - [Electron](https://www.electronjs.org/)
 - JavaScript (Node.js)
 - HTML e CSS
 - `node:test` para os testes
 
-## 👤 Autor
+##  Autor
 
 **Paulo André** — [@PauloAndre802](https://github.com/PauloAndre802)
