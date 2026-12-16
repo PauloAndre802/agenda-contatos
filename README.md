@@ -32,17 +32,20 @@ npm test
 A estruturação de pastas seguir o padrão do Electron.js, fazendo uso de fluxo nescessários
 pra funcionamento e somente o que nescessita para seus funcionamento.
 
+```
 agenda-contatos/
 ├── package.json
-├── main.js          // janela, menu, ipcMain.handle
-├── preload.js       // contextBridge -> window.api
-├── service.js       // regras de negócio
-├── repositorio.js   // ler/gravar o JSON
+├── main.js
+├── preload.js
+├── service.js
+├── repositorio.js
 ├── src/
 │   ├── index.html
-│   └── renderer.js
+│   ├── renderer.js
+│   └── style.css
 └── test/
     └── service.test.js
+```
     
 Sendo mais específicos em descrição de cada arquivos a seguir:   
 - `main.js`: janela, menu e handlers IPC
