@@ -1,44 +1,62 @@
-# Agenda de Contatos
+# 📇 Agenda de Contatos
 
-Aplicativo desktop feito com Electron para cadastrar e listar contatos.
-Como forma de praticar e replicar os assuntos desenvolvidos em sala do curso 
-Análise e Desenvolvimento de Sistemas.
+Aplicativo desktop feito com **Electron** para cadastrar e consultar contatos, com validação de dados e persistência em arquivo JSON.
 
-## Funcionalidades
+Atividade de reposição da disciplina de **Programação Desktop**, IFMA Campus Grajaú (Tecnologia em Análise e Desenvolvimento de Sistemas).
 
-- Cadastro de contatos (nome e telefone)
-- Validação: nome obrigatório e telefone único
-- Dados salvos em JSON na pasta `userData`, então a lista continua ao reabrir o app
-- Menu "Novo contato" com atalho Ctrl+N (Cmd+N no Mac)
+![Tela da Agenda de Contatos](docs/tela.png)
 
-## Como rodar
-Os comandos a seguir são efetuados para poder fazer usos da aplicação e assim como testes,
-instalações necessárias essenciais. 
+## ✨ Funcionalidades
+
+- Formulário de cadastro (nome e telefone) com a lista de contatos na mesma tela
+- Validação de regras de negócio:
+  - o **nome é obrigatório**
+  - **não pode haver dois contatos com o mesmo telefone**
+- Mensagem de erro exibida na própria tela quando uma regra é quebrada
+- Dados salvos em JSON: a lista continua lá ao fechar e abrir o app
+- Menu nativo com atalhos:
+
+| Ação | Atalho |
+|---|---|
+| Novo contato (foca o campo de nome) | `Ctrl+N` |
+| Ferramentas de desenvolvedor | `Ctrl+Shift+I` |
+| Recarregar a tela | `Ctrl+R` |
+| Sair | `Ctrl+Q` |
+
+> No macOS, use `Cmd` no lugar de `Ctrl`.
+
+## 🚀 Como rodar
+
+Pré-requisito: [Node.js](https://nodejs.org/) instalado.
 
 ```bash
+git clone https://github.com/PauloAndre802/agenda-contatos.git
+cd agenda-contatos
 npm install
 npm start
 ```
 
-## Testes
-Esse comando é executado para aplicar tetes via node:assert para verificaçaõ das regras
-ou validações de regras nescesssárias.
+## 🧪 Testes
+
+Os testes das regras do service usam o runner nativo `node:test`:
 
 ```bash
 npm test
 ```
 
-## Estrutura
-A estruturação de pastas seguir o padrão do Electron.js, fazendo uso de fluxo nescessários
-pra funcionamento e somente o que nescessita para seus funcionamento.
+## 🗂️ Estrutura do projeto
 
 ```
 agenda-contatos/
 ├── package.json
-├── main.js
-├── preload.js
-├── service.js
-├── repositorio.js
+├── .gitignore
+├── README.md
+├── main.js          # janela, menu, ipcMain.handle
+├── preload.js       # contextBridge -> window.api
+├── service.js       # regras de negócio
+├── repositorio.js   # ler/gravar o JSON
+├── docs/
+│   └── tela.png     # print do app
 ├── src/
 │   ├── index.html
 │   ├── renderer.js
@@ -46,11 +64,41 @@ agenda-contatos/
 └── test/
     └── service.test.js
 ```
-    
-Sendo mais específicos em descrição de cada arquivos a seguir:   
-- `main.js`: janela, menu e handlers IPC
-- `preload.js`: expõe `window.api` com contextBridge
-- `service.js`: regras de negócio
-- `repositorio.js`: leitura e gravação do JSON
-- `src/`: tela (HTML e renderer)
-- `test/`: testes com node:test
+
+## 🔄 Caminho de um cadastro
+
+```
+Tela (renderer.js)
+   │  window.api.adicionar(contato)
+   ▼
+preload.js
+   │  ipcRenderer.invoke('contatos:adicionar')
+   ▼
+main.js
+   │  ipcMain.handle → lê a lista atual
+   ▼
+service.js
+   │  validarContato() → { ok, mensagem }
+   ▼
+repositorio.js
+   │  salvar(contatos)
+   ▼
+contatos.json (pasta userData)
+```
+
+A resposta (`{ ok: true }` ou `{ ok: false, mensagem }`) volta pelo mesmo caminho até a tela.
+
+## 💾 Onde os dados ficam
+
+Em `contatos.json`, dentro da pasta `userData` do Electron (`app.getPath('userData')`). No Windows, fica em algo como `%APPDATA%\agenda_contatos`.
+
+## 🛠️ Tecnologias
+
+- [Electron](https://www.electronjs.org/)
+- JavaScript (Node.js)
+- HTML e CSS
+- `node:test` para os testes
+
+## 👤 Autor
+
+**Paulo André** — [@PauloAndre802](https://github.com/PauloAndre802)
