@@ -2,7 +2,8 @@
 
 Aplicativo desktop feito com **Electron** para cadastrar e consultar contatos, com validação de dados e persistência em arquivo JSON.
 
-Atividade de reposição da disciplina de **Programação Desktop**, IFMA Campus Grajaú (Tecnologia em Análise e Desenvolvimento de Sistemas).
+Atividade de práticas de desenvolvimento colocados em aula da disciplina de **Programação Desktop**, IFMA Campus Grajaú 
+(Tecnologia em Análise e Desenvolvimento de Sistemas).
 
 ##  Funcionalidades
 
@@ -53,8 +54,6 @@ agenda-contatos/
 ├── preload.js       # contextBridge -> window.api
 ├── service.js       # regras de negócio
 ├── repositorio.js   # ler/gravar o JSON
-├── docs/
-│   └── tela.png     # print do app
 ├── src/
 │   ├── index.html
 │   ├── renderer.js
